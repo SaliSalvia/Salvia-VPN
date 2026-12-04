@@ -1,0 +1,37 @@
+# Advisory lint: go vet's checks plus errcheck, staticcheck, unused, and
+# ineffassign (.golangci.yml at the root), on every push and pull request.
+# It does not fail the build yet: findings show in the Actions tab and in
+# the job log. Once a run is clean, take continue-on-error out and it
+# becomes blocking.
+name: Lint
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/images/**', 'docs/screenshots/**', 'docs/readme/**', 'LICENSE']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/images/**', 'docs/screenshots/**', 'docs/readme/**', 'LICENSE']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  golangci:
+    name: golangci-lint
+    continue-on-error: true  # advisory while the findings are worked through
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: core/go.mod
+          cache-dependency-path: core/go.sum
+      - uses: golangci/golangci-lint-action@v8
+        with:
+          working-directory: core
+          version: latest

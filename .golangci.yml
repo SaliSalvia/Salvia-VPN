@@ -1,0 +1,19 @@
+# golangci-lint v2 configuration (.github/workflows/lint.yml runs it).
+# A small set to start with, all of which this codebase's style already
+# leans toward: every error is either handled or explicitly ignored with
+# an underscore. Add linters one at a time once a run is clean; gosec
+# (the security set) is the next one worth adding.
+version: "2"
+
+linters:
+  default: none
+  enable:
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

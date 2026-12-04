@@ -1,0 +1,18 @@
+# Weekly dependency update pull requests: the Go core, the GitHub
+# Actions, and the Docker image. Each is a choice to merge, not a
+# surprise: a security release of quic-go or utls is exactly what this
+# is here for.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /core
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly

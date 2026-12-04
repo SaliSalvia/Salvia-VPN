@@ -1,0 +1,41 @@
+# CodeQL static security analysis of the Go core. Free for public
+# repositories; findings appear under Security, "Code scanning alerts",
+# and never fail the build. Weekly even when nothing was pushed, so a
+# new detector rule looks at old code too.
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/images/**', 'docs/screenshots/**', 'docs/readme/**', 'LICENSE']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/images/**', 'docs/screenshots/**', 'docs/readme/**', 'LICENSE']
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze (go)
+    runs-on: ubuntu-24.04
+    permissions:
+      security-events: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: core/go.mod
+          cache-dependency-path: core/go.sum
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: go
+      - name: Build
+        working-directory: core
+        run: go build ./...
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:go"
